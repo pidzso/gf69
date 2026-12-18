@@ -1,0 +1,508 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\biboptions{sort&compress}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{convention}[theorem]{Convention}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\bd}{\partial}
+\newcommand{\inter}{\operatorname{int}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\T}{\mathbb{T}}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{A linear lower bound for dissections of regular polygons into rectangles with curved cuts}
+
+\author[cry]{Bal\'azs Pej\'o}
+\ead{pejo@crysys.hu}
+\affiliation[cry]{organization={CrySyS Lab, Budapest University of Technology and Economics}, city={Budapest}, country={Hungary}}
+
+\begin{abstract}
+Sloane and Theobald asked for the least number of pieces into which a regular $n$-gon can be cut so that the pieces, possibly turned over, form a rectangle. Kiss, L\'angi and Pej\'o showed that for $n\ge5$ two pieces with locally connected boundaries do not suffice. We allow curved cuts and pieces with holes: a piece is the closure of a connected open set. Suppose that every boundary point of a piece is the endpoint of an arc whose other points lie in its interior, and that each piece has only finitely many corners whose angle equals the interior angle of the polygon. Then for $n\ge5$ at least $\max\{3,\lceil(n+6)/6\rceil\}$ pieces are needed, and at least $\max\{3,\lceil(n+8)/6\rceil\}$ if the pieces are closed Jordan domains or their boundaries have zero area. Both conditions hold for pieces bounded by finitely many segments and circular arcs, and the first for all pieces cut along finitely many arcs and simple closed curves. Since $2n$ triangles suffice, the least number of such pieces grows linearly in $n$. For two pieces no corner condition is needed, and local connectedness can be replaced by accessibility: for $n\ge5$, two pieces with every common vertex of the polygon accessible from both interiors never form a rectangle, nor any convex body without a full corner of that angle. So the regular hexagon needs exactly three pieces satisfying the first condition. The two-piece result holds for convex bodies with at least five corners of angles in $(\pi/2,\pi)$, but not with four. The proofs count the ends of chains of corners with planar graphs.
+\end{abstract}
+
+\begin{keyword}
+dissection \sep equidecomposability \sep regular polygon \sep Jordan domain \sep accessible boundary point \sep planar graph
+\MSC[2020] 52B45 \sep 51M04 \sep 54D05 \sep 05C10
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+
+Sloane and Theobald \cite{ST} study the least number $r(n)$ of pieces into which a regular $n$-gon can be cut so that the pieces, which may be turned over, can be rearranged into a rectangle, whose proportions may be chosen freely; this is sequence A362939 of the OEIS \cite{OEIS}. In their convention the cuts must be along simple plane curves, and pieces need not be topological discs: \cite[Section~13, Fig.~56]{ST} shows a two-piece dissection made by a single circular cut, in which the outer piece is ring-shaped and surrounds the inner one. They determine $r(3)=2$ and $r(4)=1$, ask whether a two-piece dissection of a regular hexagon into a rectangle can be ruled out, and observe that nontrivial lower bounds are hard to obtain; the lower bounds in the literature they cite concern polygonal cuts or glass cuts \cite[Remark~1.7]{ST}.
+
+In \cite{KLP} it is shown that for $n\ge5$ a regular $n$-gon cannot be cut into two pieces with locally connected boundaries that can be rearranged into a rectangle, even with curved cuts and pieces with holes \cite[Theorem~1]{KLP}; with pieces of this kind, $r(6)=3$ and $r(n)\ge3$ for all $n\ge5$ \cite[Corollary~2]{KLP}.
+
+This paper gives a lower bound that grows linearly in $n$, proves the two-piece statement with accessibility in place of local connectedness, for convex bodies with at least five corners of angle in $(\pi/2,\pi)$ and for targets other than rectangles, shows by an example that five cannot be replaced by four, and states which reading of the convention of \cite{ST,OEIS} the results cover. The notions in the following theorems are defined in Section~\ref{sec:def}. Informally, a full corner of angle $t$ of a closed set $X$ is a point $x$ near which $X$ is a closed angular sector of opening $t$ with apex $x$.
+
+\begin{theorem}\label{thm:poly}
+Let $n\ge5$, let $H$ be a regular $n$-gon, and let $K'$ be a rectangle, or more generally a convex body without a full corner of angle $(n-2)\pi/n$. If $H$ has a $k$-piece dissection into $K'$ whose pieces satisfy conditions \textup{(A)} and \textup{(F)} of Section~\ref{sec:def}, then
+\[k\ge\max\{3,\lceil (n+6)/6\rceil\}.\]
+If, in addition, every piece is a closed Jordan domain, or the boundary of every piece has area zero, then $k\ge\max\{3,\lceil (n+8)/6\rceil\}$.
+\end{theorem}
+
+Condition (A) asks that every boundary point of a piece be the endpoint of an arc whose other points lie in the interior of the piece, and condition (F) that each piece have only finitely many full corners of angle $(n-2)\pi/n$. Condition (A) holds for closed Jordan domains, for every piece whose boundary is a finite union of arcs and simple closed curves, and for the pieces obtained by cutting along finitely many arcs and simple closed curves (Lemma~\ref{lem:accJ}, Corollary~\ref{cor:S} and Proposition~\ref{prop:S}). Condition (F) holds whenever the boundary of the piece is a finite union of regular $C^1$ arcs (Lemma~\ref{lem:C1}); such a boundary is rectifiable, so it has area zero (Lemma~\ref{lem:area}). So for pieces whose boundaries consist of finitely many segments and circular arcs, holes allowed, Theorem~\ref{thm:poly} gives $k\ge\max\{3,\lceil (n+8)/6\rceil\}$; this is $3$ for $5\le n\le10$ and $4$ for $11\le n\le 16$.
+
+Cutting the regular $n$-gon along its $n$ radii and its $n$ apothems gives $2n$ congruent right triangles; two of them form a rectangle, and $n$ such rectangles placed side by side form a rectangle. Kranakis, Krizanc and Urrutia \cite{KKU} dissect a regular $n$-gon into a square with at most $n/2+o(n)$ polygonal pieces, produced by straight cuts. So, for $n\ge5$, the least number of closed Jordan domains satisfying (F) into which a regular $n$-gon can be cut so that they form a rectangle is at least $\max\{3,\lceil (n+8)/6\rceil\}$, at most $2n$, and at most $n/2+o(n)$ as $n\to\infty$; it grows linearly in $n$. Theobald conjectures that $r(n)/n\ge1/4$ for $n>10$ and that $r(n)/n\to1/4$ \cite[footnote to Remark~1.7]{ST}. The known dissections listed in \cite{OEIS} for $5\le n\le16$ use between $3$ and $10$ pieces. For dissections of a convex $n$-gon into a square by successive polygonal cuts, the lower bound $\lceil n/4\rceil$ of \cite{KKU} has the larger constant; Theorem~\ref{thm:poly} has a smaller constant, but allows curved cuts, pieces with holes, and dissections that do not arise from successive cuts. An unrefereed record \cite{Ka26} claims a lower bound of $\lceil n/4\rceil+1$ pieces for a square and a regular $n$-gon with simple polygonal pieces; it does not cover curved cuts.
+
+For two pieces no condition of the type (F) is needed, and we prove the following.
+
+\begin{theorem}\label{thm:two}
+Let $n\ge 5$ and let $H$ be a regular $n$-gon. There do not exist pieces $P,Q$ forming a dissection of $H$ that both satisfy condition \textup{(A)} of Section~\ref{sec:def}, and isometries $g,h$ of the plane (orientation-reversing ones allowed) such that $g(P),h(Q)$ form a dissection of a convex polygon none of whose angles equals $(n-2)\pi/n$, for instance a rectangle or a regular $m$-gon with $m\ne n$.
+\end{theorem}
+
+Theorem~\ref{thm:two} is the case of a regular polygon in Corollary~\ref{cor:B}; Section~\ref{sec:two} also contains the more general statements described above (Theorem~\ref{thm:B}, Example~\ref{ex:sharp}). Kish \cite{Kish} has posted a preprint, labelled on its page as primarily AI-generated, with the statement that no professional mathematician has checked it, that claims a proof that for $n\ge5$ no regular $n$-gon has a two-piece dissection into a rectangle when both pieces have polygonal boundaries; there a piece is the closure of its interior and may be disconnected or pinched. That statement and Theorem~\ref{thm:two} overlap, and neither contains the other: Theorem~\ref{thm:two} allows curved cuts, but requires each piece to have a connected interior and to satisfy (A). Three further unrefereed records of December 2026, produced with AI, overlap with Theorem~\ref{thm:two} for particular targets: for a square, \cite{DE26} (a regular pentagon, two measurable pieces) and a Lean file \cite{OMA26} (every $n\ge5$, two arbitrary sets with disjoint interiors); for a regular $m$-gon with $m\ne n$, \cite{Ka26} (three or fewer polygonal pieces with connected interiors). None of them covers rectangles that are not squares, or curved cuts for targets other than a square.
+
+\begin{corollary}\label{cor}
+Let $n\ge5$. For dissections into pieces satisfying \textup{(A)}, in particular for pieces obtained by cutting along finitely many arcs and simple closed curves \textup{(}Proposition~\ref{prop:S}\textup{)}, a regular $n$-gon needs at least three pieces to form a rectangle, and the regular hexagon needs exactly three.
+\end{corollary}
+
+\begin{proof}
+A regular $n$-gon with $n\ge 5$ is not a rectangle, so one piece does not suffice. Two pieces are excluded by Corollary~\ref{cor:B} for pieces satisfying (A). The three pieces of the dissection in \cite[Figure~1]{KLP} are convex quadrilaterals, hence closed Jordan domains, so they satisfy (A) by Lemma~\ref{lem:accJ}, and they are the closures of the components of $\inter H$ minus two segments, where $H$ is the hexagon.
+\end{proof}
+
+For pieces with locally connected boundaries the same statement is \cite[Corollary~2]{KLP}.
+
+Definition~\ref{def}(a) requires the interior of a piece to be connected, which excludes pieces formed by several regions moved together, including two regions joined at a single point. Section~\ref{sec:cut} states which reading of the convention of \cite{ST,OEIS} the results cover, and Remark~\ref{rem:open} lists what they do not cover.
+
+\emph{Idea of the proofs.} As in \cite[Lemma~13 and Proposition~14]{KLP}, the proofs follow chains of corners, here through any number of pieces. A vertex of $H$ that lies in only one piece is a full corner of angle $t=(n-2)\pi/n$ of that piece; since $t>\pi/2$, its image in the target is not a corner of a rectangle, and if this image lies in the interior of the target and in only one other piece, and the corresponding point of $H$ also lies in only two pieces, the chain continues through a reflex corner of that other piece to a new corner of angle $t$ in $H$ (Lemma~\ref{lem:C}). Under (F) every chain is finite, and it ends at a point where at least three of the following sets meet: the interiors of the pieces and the complement of $H$, or of the target. A planar graph argument (Lemma~\ref{lem:W}) bounds the number of such points, counted with weights, by $2k-2$ on each side, and charging every chain to its end gives $n\le 6k-6$ if $n\ne6$ (Theorem~\ref{thm:A}). For two pieces the chains are the orbits of a single isometry, and they are finite without (F) (Theorem~\ref{thm:B}).
+
+Parts of the proofs have been formalized and checked in Lean~4 with Mathlib, in the folder \texttt{lean} of the repository \url{https://github.com/pidzso/gf69}: Definition~\ref{def}(a)--(e) and Convention~\ref{conv}, Lemmas~\ref{lem:F}, \ref{lem:lc}, \ref{lem:iso}, \ref{lem:H} and~\ref{lem:area}(b), some facts on pieces, sectors and angles, among them those used in Lemmas~\ref{lem:C} and~\ref{lem:P}(d), the counting step of Lemma~\ref{lem:W}, parts (b) and~(c) of Lemma~\ref{lem:P} for an abstract successor map, the arithmetic in the proofs of Theorems~\ref{thm:A}, \ref{thm:B} and~\ref{thm:poly} and the values of the bounds given after Theorem~\ref{thm:poly}, and the dissection, the areas and the angles of Example~\ref{ex:sharp}. The theorems are not formalized as statements about dissections: the remaining steps enter the formal arguments only as hypotheses, which these files list.
+
+\section{Definitions and conventions}\label{sec:def}
+
+We recall the notation and the basic definitions of \cite[Section~2]{KLP}. For $x\in\R^2$ and $r>0$, $B(x,r)$ is the open disc of radius $r$ centred at $x$. For a set $X\subset\R^2$, $\inter X$, $\cl X$ and $\bd X$ denote its interior, closure and boundary. Two sets $X,Y$ \emph{coincide near} $x$ if $X\cap B(x,r)=Y\cap B(x,r)$ for some $r>0$.
+
+\begin{definition}[{\cite[Definition~3]{KLP}}]\label{def}
+(a) A \emph{piece} is a compact set $X\subset\R^2$ such that $X=\cl(\inter X)$ and $\inter X$ is nonempty and connected.
+(b) Two pieces $P,Q$ form a \emph{dissection} of a set $K$ if $P\cup Q=K$ and $\inter P\cap\inter Q=\emptyset$.
+(c) An \emph{isometry} is a distance-preserving map of $\R^2$ onto itself; orientation-reversing isometries (``turning over'') are allowed.
+(d) For $0<t<\pi$, a \emph{closed $t$-sector at $x$} is a set $\{x+\lambda(\cos\theta,\sin\theta):\lambda\ge 0,\ \alpha\le\theta\le\alpha+t\}$ (angles in radians). The closure of its complement is a \emph{closed reflex sector} at $x$, of opening $2\pi-t$.
+(e) A point $x$ is a \emph{full corner of angle $t$} of a closed set $X$ if $X$ coincides near $x$ with a closed $t$-sector at $x$.
+(f) A \emph{closed Jordan domain} is the union of a Jordan curve $J$ and its inner domain.
+\end{definition}
+
+An isometric image of a piece is a piece. A closed $t$-sector is convex, and a closed reflex sector at $x$ is contained in no closed half-plane whose boundary line passes through $x$. By the Jordan curve theorem every point of a Jordan curve $J$ is in the closure of both complementary domains of $J$, so a closed Jordan domain is a piece; its complement is the outer domain of $J$, which is connected and unbounded.
+
+A \emph{convex body} is a compact convex set $K\subset\R^2$ with nonempty interior. We use the following standard facts: $K=\cl(\inter K)$; $\bd K$ is a Jordan curve; if $x\in\bd K$, then $K$ lies in a closed half-plane whose boundary line passes through $x$; if $x\in K$ and $w\in\inter K$, then the half-open segment $(x,w]$ lies in $\inter K$. The full corners of a convex polygon are its vertices, with their interior angles as angles.
+
+An \emph{arc} is a homeomorphic image of $[0,1]$. A \emph{simple closed curve}, or \emph{Jordan curve}, is a homeomorphic image of a circle. A \emph{regular $C^1$ arc} is the image of an injective $C^1$ map $\gamma:[0,1]\to\R^2$ with $\gamma'\ne0$ everywhere (one-sided derivatives at $0$ and $1$). We work in the Riemann sphere $\hat\C=\C\cup\{\infty\}$, with $\C=\R^2$. A point $b$ is \emph{accessible} from an open set $D\subset\hat\C$ if $b\notin D$ and there is an arc $\alpha:[0,1]\to\hat\C$ with $\alpha([0,1))\subset D$ and $\alpha(1)=b$; then $b\in\bd D$. If $K$ is a convex body and $b\in\bd K$, then $b$ is accessible from $\hat\C\setminus K$: if $K$ lies in the half-plane $\{z:\langle z-b,u\rangle\le0\}$, the segment $\{b+su:0<s\le1\}$ misses $K$.
+
+\emph{Setting.} Throughout, $K$ and $K'$ are convex bodies, $V$ is a finite set of full corners of $K$ whose angles $t_v$ ($v\in V$) lie in $(\pi/2,\pi)$, $N=|V|$, and $T=\{t_v:v\in V\}$. For a regular $n$-gon $H$ with $n\ge5$ we take $V$ to be the set of vertices; then $N=n$ and $T=\{(n-2)\pi/n\}\subset(\pi/2,\pi)$. We use the following conditions.
+\begin{itemize}
+\item[(T)] $K'$ has no full corner whose angle lies in $T$.
+\item[($*$)] No three elements of $T$, not necessarily distinct, have sum $2\pi$.
+\end{itemize}
+For pieces $P_1,\dots,P_k$:
+\begin{itemize}
+\item[(A)] for every $i$, every point of $\bd P_i$ is accessible from $\inter P_i$;
+\item[(F)] every $P_i$ has only finitely many full corners whose angle lies in $T$.
+\end{itemize}
+A rectangle satisfies (T), since its full corners are its vertices, of angle $\pi/2$. For the regular $n$-gon, ($*$) fails only for $n=6$. Conditions (A) and (F) are preserved by isometries.
+
+We read the convention of \cite{ST,OEIS} as follows; Section~\ref{sec:cut} discusses which readings of it our results cover.
+
+\begin{convention}\label{conv}
+A \emph{$k$-piece dissection} of $K$ into $K'$ consists of pieces $P_1,\dots,P_k$ with pairwise disjoint interiors and union $K$, and isometries $g_1,\dots,g_k$ such that the $g_i(P_i)$ have pairwise disjoint interiors and union $K'$.
+\end{convention}
+
+Convention~\ref{conv} is wider than \cite[Convention~4]{KLP}, which also requires the boundary of every piece to be locally connected.
+
+\begin{lemma}[{\cite[Lemma~5]{KLP}}]\label{lem:F}
+If $P,Q$ have disjoint interiors and $Q=\cl(\inter Q)$, then $\inter P\cap Q=\emptyset$.
+\end{lemma}
+
+\begin{lemma}[{\cite[Lemma~6]{KLP}}]\label{lem:lc}
+A finite union $Y=Y_1\cup\dots\cup Y_m$ of closed, locally connected subsets of $\R^2$ is locally connected. In particular a finite union of arcs and simple closed curves is locally connected.
+\end{lemma}
+
+\begin{lemma}\label{lem:C1}
+Let $P$ be a piece whose boundary is the union of finitely many regular $C^1$ arcs $A_1,\dots,A_m$. Then every full corner of $P$ is an endpoint of one of the arcs $A_l$. In particular $P$ has at most $2m$ full corners, and every finite family of such pieces satisfies \textup{(F)}.
+\end{lemma}
+
+\begin{proof}
+Let $x$ be a full corner of $P$ of angle $s\in(0,\pi)$. Choose $r>0$ such that $P$ coincides on $B(x,r)$ with a closed $s$-sector at $x$ whose bounding rays have directions $u_1,u_2$; then $u_1\ne\pm u_2$, and $\bd P\cap B(x,r)$ is the union of the half-open segments $[x,x+ru_1)$ and $[x,x+ru_2)$. Since $x\in\bd P$, we have $x\in A_l=\gamma([0,1])$ for some $l$, with $\gamma$ as in the definition. Suppose $x=\gamma(\tau)$ with $0<\tau<1$, and put $w=\gamma'(\tau)\ne0$. For small $\sigma>0$ the points $\gamma(\tau\pm \sigma)$ lie in $\bd P\cap B(x,r)$ and differ from $x$, by injectivity, so the unit vectors $e_\pm(\sigma)=(\gamma(\tau\pm \sigma)-x)/|\gamma(\tau\pm \sigma)-x|$ lie in $\{u_1,u_2\}$. As $\sigma\to0^+$, $e_+(\sigma)\to w/|w|$ and $e_-(\sigma)\to -w/|w|$. A function with values in a finite set that has a limit is eventually equal to the limit, so $w/|w|$ and $-w/|w|$ both lie in $\{u_1,u_2\}$; being distinct, they are $u_1$ and $u_2$, so $u_1=-u_2$, a contradiction. Hence $x$ is an endpoint of $A_l$.
+\end{proof}
+
+\begin{lemma}\label{lem:acc}
+Let $G\subset\hat\C$ be a domain whose complement is connected and has an interior point, and whose boundary is locally connected. Let $b\in\bd G\cap\C$ and let $O$ be a neighbourhood of $b$. Then there is an arc $\alpha$ with $\alpha([0,1))\subset G\cap O$ and $\alpha(1)=b$.
+\end{lemma}
+
+The proof, which uses the Carath\'eodory--Torhorst theorem, is given in \ref{app}.
+
+\begin{lemma}\label{lem:accJ}
+Every closed Jordan domain $X$ satisfies \textup{(A)}.
+\end{lemma}
+
+\begin{proof}
+Let $J$ be the Jordan curve and $U$ its inner domain. Every point of $J$ is in the closure of the outer domain, so $\inter X=U$ and $\bd X=J$. The complement of $U$ in $\hat\C$ is the closure in $\hat\C$ of the outer domain together with $\infty$; it is connected and has interior points. The boundary of $U$ is $J$, which is locally connected, being homeomorphic to a circle. By Lemma~\ref{lem:acc}, every point of $J$ is accessible from $U$.
+\end{proof}
+
+\section{A counting lemma}\label{sec:count}
+
+\begin{lemma}\label{lem:W}
+Let $D_0,D_1,\dots,D_k$ \textup{(}$k\ge1$\textup{)} be pairwise disjoint nonempty connected open subsets of $\hat\C$, and let $Z$ be a finite subset of $\hat\C$. For $b\in Z$ let $d(b)$ be the number of indices $i$ such that $b$ is accessible from $D_i$. Then
+\[\sum_{b\in Z}\max\{0,d(b)-2\}\le 2k-2.\]
+\end{lemma}
+
+For $k=2$ the lemma states that three pairwise disjoint domains have at most two common accessible boundary points; this case is classical and follows from the non-planarity of $K_{3,3}$.
+
+\begin{proof}
+Let $Z'=\{b\in Z:d(b)\ge3\}$; we may assume $Z'\ne\emptyset$. For each $i$ let $Z_i$ be the set of $b\in Z'$ accessible from $D_i$, and let $I$ be the set of $i$ with $Z_i\ne\emptyset$.
+
+\emph{Step 1: trees.} Fix $i\in I$ and write $Z_i=\{b_1,\dots,b_r\}$. We construct a finite graph $Y_i$ embedded in $D_i\cup Z_i$ (vertices are points, edges are arcs meeting only at common endpoints) that is a tree, contains $Z_i$ as vertices, has exactly one edge at each $b\in Z_i$, and has all its other vertices in $D_i$. Let $Y_i^{(1)}$ be an arc $\alpha_1$ with $\alpha_1([0,1))\subset D_i$ and $\alpha_1(1)=b_1$, with vertices $\alpha_1(0)$ and $b_1$. Given $Y_i^{(s-1)}$, $2\le s\le r$, take an arc $\alpha$ with $\alpha([0,1))\subset D_i$ and $\alpha(1)=b_s$, and a path in $D_i$ from $\alpha(0)$ to $\alpha_1(0)$ ($D_i$ is open and connected, hence path-connected). Let $\beta$ be the path that runs along $\alpha$ from $b_s$ to $\alpha(0)$ and then along this path. All points of $\beta$ other than its initial point $b_s$ lie in $D_i$, and $b_s\notin Y_i^{(s-1)}$, since $Y_i^{(s-1)}\setminus D_i=\{b_1,\dots,b_{s-1}\}$. As $\beta$ ends on $Y_i^{(s-1)}$, there is a first point $p$ at which $\beta$ meets $Y_i^{(s-1)}$; then $p\in D_i$. The part of $\beta$ from $b_s$ to $p$ contains an arc from $b_s$ to $p$, since a path between two distinct points of a Hausdorff space contains an arc between them. This arc meets $Y_i^{(s-1)}$ only at $p$ and lies in $D_i$ except for $b_s$. Adding it, with $p$ as a new vertex (subdividing an edge if necessary) and $b_s$ as a vertex, gives $Y_i^{(s)}$, again a tree. The vertex $b_s$ has one edge, and the vertices $b_j$, $j<s$, keep their single edge because $p\ne b_j$. Put $Y_i=Y_i^{(r)}$. Every edge of $Y_i$ has at least one endpoint in $D_i$.
+
+\emph{Step 2: a planar graph.} The trees $Y_i$, $i\in I$, lie in the sets $D_i\cup Z_i$. The $D_i$ are pairwise disjoint, and no point of $Z'$ lies in any $D_j$ (a point of $D_j$ has the neighbourhood $D_j$, which misses every $D_i$ with $i\ne j$, while a point of $Z'$ lies in the closure of at least three of the sets $D_i$), so two of the trees meet only at common vertices in $Z'$. Hence their union is a finite graph $\Gamma$ embedded in the sphere $\hat\C$, and $\Gamma$ is planar. For $i\in I$, let $Y_i^\circ$ be the subgraph of $Y_i$ spanned by its vertices in $D_i$. It is connected, since it arises from the tree $Y_i$ by deleting vertices with a single edge, and it is nonempty. These subgraphs are pairwise vertex-disjoint. Contracting each $Y_i^\circ$ to a single vertex $d_i$ gives a planar graph $G$, since contracting edges preserves planarity. In $G$, the vertex $d_i$ is joined to $b\in Z'$ by exactly one edge if $b\in Z_i$ and by none otherwise, because $b$ has exactly one edge in $Y_i$ and its other endpoint lies in $Y_i^\circ$; no edge joins two points of $Z'$, and no loops remain. So $G$ is a simple bipartite planar graph with $|I|+|Z'|$ vertices and $\sum_{b\in Z'}d(b)$ edges, and every component of $G$ contains a point of $Z'$ together with its at least three neighbours.
+
+\emph{Step 3: counting.} A simple bipartite planar graph with $v$ vertices and $e$ edges, each of whose components has at least three vertices, satisfies $e\le 2v-4$. Indeed, if such a graph is connected and is a tree, $e=v-1\le 2v-4$; otherwise, in a plane embedding every face is bounded by a closed walk containing a cycle, of even length at least $4$, and these walks traverse each edge twice in total, so $4f\le 2e$ and Euler's formula $v-e+f=2$ gives $e\le 2v-4$; for several components the bounds add up. Hence
+\[\sum_{b\in Z'}d(b)\le 2(|I|+|Z'|)-4\le 2(k+1)+2|Z'|-4,\]
+that is, $\sum_{b\in Z'}(d(b)-2)\le 2k-2$.
+\end{proof}
+
+We apply Lemma~\ref{lem:W} to a $k$-piece dissection $P_1,\dots,P_k$, $g_1,\dots,g_k$ of $K$ into $K'$, $k\ge2$, on two sides. On the \emph{source side}, $D_0=\hat\C\setminus K$ and $D_i=\inter P_i$; on the \emph{target side}, $D_0=\hat\C\setminus K'$ and $D_i=\inter P_i'$, where $P_i'=g_i(P_i)$. In both cases the sets $D_i$ are pairwise disjoint, nonempty, open and connected. The number $d(b)$ is the \emph{degree} of $b$ on the respective side and $\max\{0,d(b)-2\}$ its \emph{weight}; by Lemma~\ref{lem:W} the total weight of any finite set is at most $2k-2$ on each side. If a point $b$ lies in $P_i$ and in some other piece $P_j$, then $b\notin\inter P_i$ by Lemma~\ref{lem:F}, so $b\in\bd P_i$; the same holds if $b\in P_i\cap\bd K$. Hence, under (A): a point of $\bd K$ lying in $m$ pieces has degree at least $m+1$, and a point of $\inter K$ lying in $m\ge2$ pieces has degree at least $m$; the same holds on the target side.
+
+\begin{lemma}\label{lem:Wp}
+Let $P_1',\dots,P_k'$, $k\ge2$, be pieces with pairwise disjoint interiors and union $K'$. If no $P_i'$ contains $\bd K'$, then at least two points of $\bd K'$ lie in at least two of the pieces. If the pieces are closed Jordan domains, then no $P_i'$ contains $\bd K'$.
+\end{lemma}
+
+\begin{proof}
+The sets $A_i=P_i'\cap\bd K'$ are closed and cover the Jordan curve $\bd K'$. If no point lay in two of them, the connected set $\bd K'$ would be the union of the pairwise disjoint closed sets $A_i$, so one of them would be all of $\bd K'$. If exactly one point $p$ lay in two of them, then $\bd K'\setminus\{p\}$, which is connected, would be the union of the pairwise disjoint relatively closed sets $A_i\setminus\{p\}$, so one of them would be all of $\bd K'\setminus\{p\}$, and its closure $A_i$ would be $\bd K'$. Now let $P_i'$ be a closed Jordan domain containing $\bd K'$. As $\inter P_i'\subset\inter K'$, we get $\bd K'\subset\bd P_i'$. A Jordan curve contained in a Jordan curve equals it, since a proper subset of a Jordan curve lies in a homeomorph of $\R$, which contains no Jordan curve. So $\bd P_i'=\bd K'$. The interior of $K'$ is connected, disjoint from $\bd K'$, closed in $\R^2\setminus\bd K'$ and bounded, so it is the inner domain of $\bd K'$. Hence $\inter P_i'=\inter K'$, and every other piece, whose interior lies in $\inter K'$ and misses $\inter P_i'$, has empty interior, which is impossible.
+\end{proof}
+
+Let $\lambda$ denote area (Lebesgue measure).
+
+\begin{lemma}\label{lem:area}
+\textup{(a)} A rectifiable arc or simple closed curve has area zero.
+\textup{(b)} If $P_1,\dots,P_k$, $g_1,\dots,g_k$ is a $k$-piece dissection of $K$ into $K'$ and every $\bd P_i$ has area zero, then $\lambda(K)=\lambda(K')$.
+\textup{(c)} If $P_1,\dots,P_k$, $g_1,\dots,g_k$ is a $k$-piece dissection of $K$ into $K'$, $\lambda(K)=\lambda(K')$ and $g_1(P_1)\supset\bd K'$, then $K'=g_1(K)$.
+\end{lemma}
+
+\begin{proof}
+(a) If the length is $L$, divide the curve into $m$ subarcs of length $L/m$; each lies in the closed disc of radius $L/m$ about its initial point, so the area is at most $\pi L^2/m$ for every $m$.
+(b) The sets $\inter P_i$ are pairwise disjoint, so $\lambda(K)\ge\sum_i\lambda(\inter P_i)=\sum_i\lambda(P_i)\ge\lambda(K)$. Likewise $\lambda(K')=\sum_i\lambda(g_i(P_i))=\sum_i\lambda(P_i)$.
+(c) The set $g_1^{-1}(\bd K')$ lies in $P_1\subset K$. A convex body is the convex hull of its boundary (every line through a point of it meets the boundary on both sides of the point), and isometries are affine, so $L=g_1^{-1}(K')$ is the convex hull of $g_1^{-1}(\bd K')$ and lies in the convex set $K$. If some $b\in K$ were not in $L$, a disc $B(b,r)$ would miss the closed set $L$, and $B(b,r)\cap\inter K$ would be a nonempty open set, since $b\in\cl(\inter K)$; then $\lambda(K)>\lambda(L)=\lambda(K')$. Hence $L=K$.
+\end{proof}
+
+\section{Corner transfer and chains}\label{sec:chains}
+
+\begin{lemma}\label{lem:C}
+Assume \textup{(T)}. Let $P_1,\dots,P_k$, $g_1,\dots,g_k$ be a $k$-piece dissection of $K$ into $K'$, $k\ge2$, and put $P_i'=g_i(P_i)$. Let $x$ be a full corner of $P_i$ of angle $t\in T$, let $S$ be a closed $t$-sector at $x$ with which $P_i$ coincides near $x$, and put $x'=g_i(x)$, $S'=g_i(S)$ and $\Sigma'=\cl(\R^2\setminus S')$. Then exactly one of the following holds.
+\begin{itemize}
+\item[(E1)] $x'\in\bd K'$. Then $x'\in P_j'$ for some $j\ne i$, and $x'$ is accessible from $\hat\C\setminus K'$ and from $\inter P_i'$; if $k=2$, it is also accessible from $\inter P_j'$.
+\item[(E2)] $x'\in\inter K'$, and $x'$ lies in at least three of the pieces $P_1',\dots,P_k'$.
+\item[(C)] $x'\in\inter K'$, and $x'$ lies in exactly two of the pieces, $P_i'$ and $P_j'$. Then $P_j'$ coincides near $x'$ with $\Sigma'$.
+\end{itemize}
+In case \textup{(C)}, let $y=g_j^{-1}(x')$. Then $y\in\inter K$, and exactly one of the following holds.
+\begin{itemize}
+\item[(E3)] $y$ lies in at least three of the pieces $P_1,\dots,P_k$.
+\item[(C$'$)] $y$ lies in exactly two of the pieces, $P_j$ and $P_l$ \textup{(}possibly $l=i$\textup{)}. Then $P_l$ coincides near $y$ with the closed $t$-sector $g_j^{-1}(S')$, so $y$ is a full corner of $P_l$ of angle $t$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+The set $P_i'$ coincides near $x'$ with $S'$; fix $r>0$ with $P_i'\cap B(x',r)=S'\cap B(x',r)$ such that every piece $P_j'$ not containing $x'$ misses $B(x',r)$ (there are finitely many pieces, all closed). Points of $(\inter S')\cap B(x',r)$ lie in $\inter P_i'$, hence in no other piece (Lemma~\ref{lem:F}).
+
+\emph{Case $x'\in\bd K'$.} We claim that for every $\delta\in(0,r]$ there is a point $w\in\inter K'\setminus S'$ with $|w-x'|<\delta$. Otherwise $\inter K'\cap B(x',\delta)\subset S'$ for some $\delta$; every point of $K'\cap B(x',\delta)$ is a limit of points of $\inter K'\cap B(x',\delta)$, as $K'=\cl(\inter K')$, so $K'\cap B(x',\delta)\subset S'$; and $S'\cap B(x',\delta)\subset P_i'\subset K'$. Then $K'$ coincides near $x'$ with $S'$, so $x'$ is a full corner of $K'$ of angle $t\in T$, contrary to (T). This proves the claim. Given such $w$, the half-open segment $(x',w]$ lies in $\inter K'$ (convexity), in $B(x',\delta)$, and outside $S'$, because $S'$ is a sector with apex $x'$ and $w\notin S'$. Its points are therefore not in $P_i'$, so they lie in $\bigcup_{j\ne i}P_j'$, a closed set; letting $\delta\to0$ gives $x'\in P_j'$ for some $j\ne i$. The point $x'$ is accessible from $\hat\C\setminus K'$ (Section~\ref{sec:def}) and from $\inter P_i'$, by a segment from $x'$ into $(\inter S')\cap B(x',r)$. If $k=2$, the open set $\inter K'\cap B(x',r)\setminus S'$ misses $P_i'$ and lies in $K'$, so it lies in $P_j'$ and hence in $\inter P_j'$; the segment $(x',w]$ above, taken with $\delta=r$, lies in it, so $x'$ is accessible from $\inter P_j'$.
+
+\emph{Case $x'\in\inter K'$.} Shrinking $r$, assume $B(x',r)\subset K'$. Let $J$ be the set of $j\ne i$ with $x'\in P_j'$. The nonempty set $B(x',r)\setminus S'$ lies in $K'\setminus P_i'$, hence in $\bigcup_{j\in J}P_j'$; so $J\ne\emptyset$. If $|J|\ge2$, we are in case (E2). Let $J=\{j\}$. Then $B(x',r)\setminus S'\subset P_j'$, and since $P_j'$ is closed, $\Sigma'\cap B(x',r)\subset P_j'$. As $P_j'$ misses $(\inter S')\cap B(x',r)$, we get $P_j'\cap B(x',r)=\Sigma'\cap B(x',r)$: case (C).
+
+\emph{The point $y$.} In case (C), $P_j$ coincides near $y$ with the closed reflex sector $\Sigma=g_j^{-1}(\Sigma')$, and $y\in P_j\subset K$. If $y\in\bd K$, then $K$ lies in a closed half-plane whose boundary line passes through $y$, and $\Sigma$, which coincides near $y$ with a subset of $K$, would lie in that half-plane, by scaling about $y$; this is impossible for a reflex sector. So $y\in\inter K$. Now repeat the previous case with $K$, $P_j$, $y$, $\Sigma$ in place of $K'$, $P_i'$, $x'$, $S'$: choose $r'>0$ with $B(y,r')\subset K$, $P_j\cap B(y,r')=\Sigma\cap B(y,r')$, and such that every piece not containing $y$ misses $B(y,r')$, and let $J'$ be the set of $l\ne j$ with $y\in P_l$. The nonempty set $B(y,r')\setminus\Sigma$ lies in $\bigcup_{l\in J'}P_l$, so $J'\ne\emptyset$. If $|J'|\ge2$, we are in case (E3). If $J'=\{l\}$, then $B(y,r')\setminus\Sigma\subset P_l$, so $P_l$ contains $\cl(\R^2\setminus\Sigma)\cap B(y,r')$, and $P_l$ misses $(\inter\Sigma)\cap B(y,r')\subset\inter P_j$. Hence $P_l$ coincides near $y$ with $\cl(\R^2\setminus\Sigma)=g_j^{-1}(S')$, a closed $t$-sector at $y$.
+\end{proof}
+
+\begin{definition}\label{def:chain}
+Fix a $k$-piece dissection as in Lemma~\ref{lem:C}. A \emph{state} is a pair $(i,x)$ such that $x$ is a full corner of $P_i$ whose angle lies in $T$. If case (C$'$) of Lemma~\ref{lem:C} holds for $(i,x)$, the state $(l,y)$ is the \emph{successor} of $(i,x)$. Otherwise $(i,x)$ has no successor; it \emph{ends at $x'=g_i(x)$ in $K'$} in cases (E1) and (E2), and \emph{ends at $y$ in $K$} in case (E3). A point $v\in V$ is \emph{spoiled} if it lies in at least two pieces. If $v\in V$ lies only in $P_i$, then the other pieces miss a disc around $v$, so $P_i$ coincides with $K$ near $v$, and $(i,v)$ is a state; it is called a \emph{start}. The \emph{chain} of a start is the sequence of states that begins with the start and in which every term is the successor of the previous one, as long as a successor exists. All states of a chain have the same angle. A finite chain \emph{ends} where its last state ends.
+\end{definition}
+
+\begin{lemma}\label{lem:P}
+In the situation of Definition~\ref{def:chain}:
+\begin{itemize}
+\item[(a)] the successor map is injective, and no start is a successor;
+\item[(b)] no chain contains a state twice, and two chains with a common state are equal;
+\item[(c)] if \textup{(F)} holds, every chain is finite;
+\item[(d)] at most one chain ends at a given point of $\bd K'$ in $K'$; at most one chain ends at a given point in $K$; and if a point $z\in\inter K'$ lies in exactly $m$ of the pieces $P_i'$, then at most $\min\{3,m\}$ chains end at $z$ in $K'$, and at most $2$ if $m=3$ and \textup{($*$)} holds.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) Successors lie in $\inter K$ (Lemma~\ref{lem:C}) and starts lie on $\bd K$. Let $(l,y)$ be the successor of $(i,x)$, with $j$ as in Lemma~\ref{lem:C}. Then $y$ lies in exactly two pieces, $P_l$ and $P_j$, so $j$ is determined by $(l,y)$; then $x'=g_j(y)$ is determined; $x'$ lies in exactly two pieces, $P_j'$ and $P_i'$, so $i$ is determined; and $x=g_i^{-1}(x')$.
+
+(b) If the $p$-th and the $q$-th state of a chain agree, $p<q$, then applying (a) $p$ times shows that the start equals the $(q-p)$-th state, which is a successor, contrary to (a). If the $p$-th state of one chain equals the $q$-th state of another, $p\le q$, the same argument shows that the start of the first chain equals the $(q-p)$-th state of the second; so $q=p$ and the two starts, hence the two chains, are equal.
+
+(c) Under (F) there are finitely many states, and by (b) no chain repeats one.
+
+(d) Let several distinct chains end at the same point $z$ in $K'$, with last states $(i_1,x_1),\dots,(i_c,x_c)$, so $g_{i_a}(x_a)=z$ for all $a$. These states are distinct by (b), and $x_a=g_{i_a}^{-1}(z)$, so the indices $i_a$ are distinct. Each $P_{i_a}'$ coincides near $z$ with a closed sector at $z$ of angle in $T\subset(\pi/2,\pi)$, and these sectors have pairwise disjoint interiors (Lemma~\ref{lem:F}), so the sum of their angles is at most $2\pi$, and $c\le3$; clearly $c\le m$ if $z$ lies in $m$ pieces. If $z\in\bd K'$, then $K'$ lies in a closed half-plane whose boundary line passes through $z$, the sectors lie in this half-plane by scaling, and the sum of their angles is at most $\pi$; so $c\le1$. If $z\in\inter K'$, $m=3$ and $c=3$, the three pieces carrying the sectors are all the pieces containing $z$; the others miss a disc around $z$, so the three sectors cover a neighbourhood of $z$, and their angles, which are elements of $T$, have sum $2\pi$; this is excluded by ($*$).
+Now let two chains end at the same point $y$ in $K$, with last states $(i,x)$ and $(i_2,x_2)$ and reflex pieces $P_j$, $P_{j_2}$ at $y$ as in Lemma~\ref{lem:C}. Two closed reflex sectors at the same point have intersecting interiors, so $j=j_2$. Then $x'=g_j(y)$ is the same for both, and $x'$ lies in exactly two pieces, $P_j'$ and $P_i'$, and also $P_j'$ and $P_{i_2}'$; so $i=i_2$, $x=x_2$, and the chains are equal by (b).
+\end{proof}
+
+For two pieces the chains are finite even without (F); the proof of Theorem~\ref{thm:B} shows this with the following lemma.
+
+\begin{lemma}[{\cite[Lemma~12]{KLP}}]\label{lem:iso}
+If $x$ is a full corner of angle $t$ of a closed set $X$, then there is $r>0$ such that no point of $B(x,r)\setminus\{x\}$ is a full corner of $X$ of any angle in $(0,\pi)$.
+\end{lemma}
+
+\section{The \texorpdfstring{$k$}{k}-piece theorem}\label{sec:k}
+
+\begin{theorem}\label{thm:A}
+Let $K,K',V,N,T$ be as in Section~\ref{sec:def} and assume \textup{(T)}. If $K$ has a $k$-piece dissection into $K'$, $k\ge2$, whose pieces satisfy \textup{(A)} and \textup{(F)}, then $N\le 6k-6$ if \textup{($*$)} holds, and $N\le 8k-8$ in general. If, in addition, the pieces are closed Jordan domains, or $K$ and $K'$ have the same area \textup{(}for instance because the boundaries of all pieces have area zero\textup{)}, then $N\le 6k-8$ if \textup{($*$)} holds, and $N\le 8k-12$ in general.
+\end{theorem}
+
+\begin{proof}
+We may assume $N\ge1$. Let $s$ be the number of spoiled points of $V$. Each of the $N-s$ starts has a chain, which is finite by Lemma~\ref{lem:P}(c), and distinct starts have distinct chains, which by Lemma~\ref{lem:P}(b) have distinct last states. Let $E_1,E_2,E_3$ be the numbers of chains whose last state is in case (E1), (E2), (E3) of Lemma~\ref{lem:C}. Then
+\begin{equation}\label{eq:starts}
+N-s=E_1+E_2+E_3.
+\end{equation}
+
+\emph{Source side.} A spoiled point of $V$ lies on $\bd K$ in at least two pieces, so its degree is at least $3$ by (A). A point $y$ at which a chain ends in $K$ lies in $\inter K$ in at least three pieces, so its degree is at least $3$; by Lemma~\ref{lem:P}(d) exactly one chain ends at it. These two kinds of points are distinct. Lemma~\ref{lem:W}, applied to the set of all of them, gives
+\begin{equation}\label{eq:source}
+s+E_3\le 2k-2.
+\end{equation}
+
+\emph{Target side.} Let $Z_1$ be the set of points of $\bd K'$ at which a chain ends in $K'$, and $Z_2$ the set of points of $\inter K'$ at which a chain ends in $K'$. If no piece $P_i'$ contains $\bd K'$, let $Z_0$ be a set of two points of $\bd K'$ that lie in at least two pieces (Lemma~\ref{lem:Wp}); otherwise $Z_0=\emptyset$. Every point of $Z_0\cup Z_1$ lies on $\bd K'$ in at least two pieces (for $Z_1$ by Lemma~\ref{lem:C}), so it has degree at least $3$ by (A). Let $W_\bd$ and $W_{\mathrm{int}}$ be the total weights of $Z_0\cup Z_1$ and of $Z_2$. Then $W_\bd\ge|Z_0\cup Z_1|$, and $W_\bd+W_{\mathrm{int}}\le 2k-2$ by Lemma~\ref{lem:W}. By Lemma~\ref{lem:P}(d), $E_1\le|Z_1|$. A point $z\in Z_2$ lies in some number $m\ge3$ of pieces, so its weight is at least $m-2$, and by Lemma~\ref{lem:P}(d) at most $c_z$ chains end at it, where $c_z\le2=2(m-2)$ if $m=3$ and ($*$) holds, $c_z\le3\le2(m-2)$ if $m\ge4$, and $c_z\le3\le3(m-2)$ in any case. Hence $E_2\le 2W_{\mathrm{int}}$ under ($*$), and $E_2\le3W_{\mathrm{int}}$ in general. Under ($*$) it follows that
+\[E_1+E_2\le|Z_1|+2(2k-2-W_\bd)\le 4k-4+|Z_1|-2|Z_0\cup Z_1|\le 4k-4-|Z_0\cup Z_1|,\]
+and in general
+\[E_1+E_2\le|Z_1|+3(2k-2-W_\bd)\le 6k-6-2|Z_0\cup Z_1|.\]
+
+\emph{Conclusion.} By \eqref{eq:starts} and \eqref{eq:source}, $N\le 2k-2+E_1+E_2$. So $N\le 6k-6-|Z_0\cup Z_1|$ under ($*$) and $N\le 8k-8-2|Z_0\cup Z_1|$ in general. This gives the first statement. If no piece $P_i'$ contains $\bd K'$, then $|Z_0|=2$, which gives the second statement. This is the case if the pieces are closed Jordan domains, by Lemma~\ref{lem:Wp}. It is also the case if $\lambda(K)=\lambda(K')$: if $P_i'\supset\bd K'$, then $K'=g_i(K)$ by Lemma~\ref{lem:area}(c), so $g_i(v)$, $v\in V$, would be a full corner of $K'$ with angle in $T$, contrary to (T). By Lemma~\ref{lem:area}(b), $\lambda(K)=\lambda(K')$ if the boundaries of all pieces have area zero.
+\end{proof}
+
+\section{Two pieces}\label{sec:two}
+
+Lemma~\ref{lem:H} treats a piece whose complement is disconnected.
+
+\begin{lemma}[{\cite[Lemma~7]{KLP}}]\label{lem:H}
+Let $K,K'$ be compact sets with connected complements. Let $P,Q$ be pieces forming a dissection of $K$, and $g,h$ isometries such that $g(P),h(Q)$ form a dissection of $K'$. If $\R^2\setminus P$ is not connected, then $K'=g(K)$.
+\end{lemma}
+
+For the case without holes we use the following lemma.
+
+\begin{lemma}[{\cite[Lemma~9]{KLP}}]\label{lem:D}
+Let $X$ be a piece such that $\R^2\setminus X$ is connected and $\bd X$ is locally connected. Then $X$ is a closed Jordan domain.
+\end{lemma}
+
+\begin{theorem}\label{thm:B}
+Let $K,K',V,N,T$ be as in Section~\ref{sec:def} with $N\ge5$, and assume \textup{(T)}. Let $P,Q$ be pieces forming a dissection of $K$ such that every point of $V$ lying in $P\cap Q$ is accessible from $\inter P$ and from $\inter Q$. Then there are no isometries $g,h$ such that $g(P),h(Q)$ form a dissection of $K'$.
+\end{theorem}
+
+\begin{proof}
+Suppose $g,h$ exist, and apply Definition~\ref{def:chain} with $k=2$, $P_1=P$, $P_2=Q$, $g_1=g$, $g_2=h$. Put $\tau=h^{-1}\circ g$. Cases (E2) and (E3) of Lemma~\ref{lem:C} need three pieces, so they do not occur. In case (C$'$) for a state $(1,x)$ we have $j=2$, $y=h^{-1}(g(x))=\tau(x)$ and $l\ne j$, so the successor is $(1,\tau(x))$; likewise the successor of $(2,x)$ is $(2,\tau^{-1}(x))$. So the chain of a start $(1,v)$ consists of the states $(1,\tau^m(v))$, $m=0,1,\dots$.
+
+\emph{Chains are finite.} The argument is that of \cite[Proposition~14]{KLP}. Suppose the chain of $(1,v)$ is infinite, and put $x_m=\tau^m(v)$. By Lemma~\ref{lem:P}(b) the points $x_m$ are pairwise distinct; they are full corners of $P$ and lie in the compact set $K$. So for every $\varepsilon>0$ there are $1\le a<b$ with $|x_a-x_b|<\varepsilon$, and applying the isometry $\tau^{-(a-1)}$ gives $|x_1-x_{b-a+1}|<\varepsilon$ with $x_{b-a+1}\ne x_1$. Thus full corners of $P$ accumulate at the full corner $x_1$, contradicting Lemma~\ref{lem:iso}. The same argument with $\tau^{-1}$ applies to chains of $Q$.
+
+\emph{Count.} Every chain ends in case (E1), at a point of $\bd K'$ that is accessible from $\hat\C\setminus K'$, from $\inter g(P)$ and from $\inter h(Q)$ (Lemma~\ref{lem:C} with $k=2$); its degree on the target side is $3$. By Lemma~\ref{lem:W} with $k=2$, there are at most two such points, and by Lemma~\ref{lem:P}(d) at most one chain ends at each of them. Distinct starts have distinct chains with distinct last states (Lemma~\ref{lem:P}(b)), so there are at most two starts. A spoiled point of $V$ lies in $P\cap Q\cap\bd K$, so it is accessible from $\hat\C\setminus K$ and, by hypothesis, from $\inter P$ and $\inter Q$; by Lemma~\ref{lem:W} there are at most two spoiled points. Hence $N\le 4$, a contradiction.
+\end{proof}
+
+Theorem~\ref{thm:B} assumes nothing about the boundaries of the pieces away from the points of $V$, and no condition of the type (F). Together with Lemmas~\ref{lem:H}, \ref{lem:D} and \ref{lem:accJ} it gives the following corollary.
+
+\begin{corollary}\label{cor:B}
+Let $K,K',V,N,T$ be as in Section~\ref{sec:def} with $N\ge5$, and assume \textup{(T)}. Let $P,Q$ be pieces forming a dissection of $K$ such that both have locally connected boundaries, or both satisfy \textup{(A)}. Then there are no isometries $g,h$ such that $g(P),h(Q)$ form a dissection of $K'$. In particular, for $n\ge5$, a regular $n$-gon cannot be cut into two such pieces that can be moved by isometries to form a rectangle, a regular $m$-gon with $m\ne n$, or a convex polygon none of whose angles equals $(n-2)\pi/n$.
+\end{corollary}
+
+\begin{proof}
+If both pieces satisfy (A), Theorem~\ref{thm:B} applies. Let both have locally connected boundaries. If $\R^2\setminus P$ is disconnected, Lemma~\ref{lem:H} gives $K'=g(K)$, so $g(v)$, $v\in V$, is a full corner of $K'$ with angle in $T$, contrary to (T); likewise if $\R^2\setminus Q$ is disconnected. Otherwise $P$ and $Q$ are closed Jordan domains by Lemma~\ref{lem:D}, so they satisfy (A) by Lemma~\ref{lem:accJ}, and Theorem~\ref{thm:B} applies. For the last statement take $K$ the regular $n$-gon and $V$ its set of vertices; the targets listed have no full corner of angle $(n-2)\pi/n$, since a regular $m$-gon has angle $(m-2)\pi/m$.
+\end{proof}
+
+Corollary~\ref{cor:B} contains \cite[Theorem~1]{KLP} and its extension to convex polygons with at least five vertices of interior angle in $(\pi/2,\pi)$ \cite[Remark~15]{KLP}, where the pieces have locally connected boundaries and the target is a rectangle. It also covers pieces satisfying (A) and targets other than rectangles. Both proofs follow chains of corners of angle in $T$ that start at vertices of the polygon: Lemma~\ref{lem:C} extends \cite[Lemma~13]{KLP} to $k$ pieces. They differ in how the ends of the chains are counted: \cite{KLP} uses the arc in which two closed Jordan domains forming a dissection of a convex set meet \cite[Lemma~11]{KLP}, while here they are counted with Lemma~\ref{lem:W}.
+
+Condition (T) cannot be dropped: the long diagonal cuts the regular hexagon into two trapezoids with angles $\pi/3,\pi/3,2\pi/3,2\pi/3$, and a translation and a half-turn put them together into a parallelogram with angles $\pi/3$ and $2\pi/3$. The bound $N\ge5$ cannot be lowered:
+
+\begin{example}\label{ex:sharp}
+Let $K$ be the convex hexagon with vertices $(0,0)$, $(1,0)$, $(2,1)$, $(2,2)$, $(1,2)$, $(0,1)$, with angles $\pi/2,3\pi/4,3\pi/4,\pi/2,3\pi/4,3\pi/4$. The segment from $(0,1)$ to $(2,1)$ cuts it into the quadrilaterals $P$ with vertices $(0,0),(1,0),(2,1),(0,1)$ and $Q$ with vertices $(0,1),(2,1),(2,2),(1,2)$, and $P\cup(Q+(1,-1))$ is the rectangle $[0,3]\times[0,1]$ (Figure~\ref{fig:sharp}). Here $V$ is the set of the four vertices of angle $3\pi/4$, $T=\{3\pi/4\}$, and (T) and ($*$) hold. The pieces are convex polygons, so they satisfy all hypotheses of Theorem~\ref{thm:B} and Corollary~\ref{cor:B} except $N\ge5$, and all hypotheses of Theorem~\ref{thm:A} including the additional one; for $k=2$ the bound $N\le 6k-8=4$ of Theorem~\ref{thm:A} is attained.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1,line join=round]
+\fill[gray!12] (0,0)--(1,0)--(2,1)--(0,1)--cycle;
+\fill[gray!32] (0,1)--(2,1)--(2,2)--(1,2)--cycle;
+\draw[thick] (0,0)--(1,0)--(2,1)--(2,2)--(1,2)--(0,1)--cycle;
+\draw (0,1)--(2,1);
+\node at (0.75,0.5) {$P$}; \node at (1.25,1.5) {$Q$};
+\begin{scope}[xshift=3cm,yshift=0.5cm]
+\fill[gray!12] (0,0)--(1,0)--(2,1)--(0,1)--cycle;
+\fill[gray!32] (1,0)--(3,0)--(3,1)--(2,1)--cycle;
+\draw[thick] (0,0) rectangle (3,1);
+\draw (1,0)--(2,1);
+\node at (0.75,0.5) {$P$}; \node at (2.25,0.5) {$Q$};
+\end{scope}
+\end{tikzpicture}
+\caption{A convex hexagon with four corners of angle $3\pi/4$ cut into two pieces that form a $3\times1$ rectangle (Example~\ref{ex:sharp}).}
+\label{fig:sharp}
+\end{figure}
+
+In Example~\ref{ex:sharp} the spoiled points are $(0,1)$ and $(2,1)$, and each of the two chains consists of its start alone: the corner of $P$ at $(1,0)$ stays at $(1,0)$, where $P$ and $Q+(1,-1)$ meet on the boundary of the rectangle with angles $3\pi/4$ and $\pi/4$, and the corner of $Q$ at $(1,2)$ goes to $(2,1)$, where they meet with angles $\pi/4$ and $3\pi/4$. Both sides have total weight $2=2k-2$.
+
+\subsection*{Proofs of Theorems~\ref{thm:poly} and~\ref{thm:two}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:poly}]
+Take $K=H$ and $V$ the set of vertices, so $N=n$, $T=\{t\}$ with $t=(n-2)\pi/n\in(\pi/2,\pi)$, and (T) holds for $K'$. One piece does not suffice, since $K'$ is not congruent to $H$ by (T). Two pieces do not suffice by Theorem~\ref{thm:B}, since (A) gives the accessibility required there. So $k\ge3$. If $n\ne6$, ($*$) holds, and Theorem~\ref{thm:A} gives $n\le 6k-6$, that is, $k\ge(n+6)/6$, and $n\le6k-8$, that is, $k\ge(n+8)/6$, under the additional hypothesis. For $n=6$ both bounds are at most $3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+This is the last statement of Corollary~\ref{cor:B} for pieces that both satisfy (A).
+\end{proof}
+
+\section{Pieces obtained by cutting}\label{sec:cut}
+
+Sloane and Theobald require the cuts to be along simple plane curves, and the OEIS entry requires the pieces to be bounded by simple curves \cite{ST,OEIS}. In this section $C$ is a union of finitely many arcs and simple closed curves contained in a convex body $K$, and we consider the closures of the components of $\inter K\setminus C$. We use a separation lemma of Janiszewski type, proved in \ref{app}.
+
+\begin{lemma}\label{lem:Jan}
+Let $F_1,F_2\subset\hat\C$ be disjoint compact sets and $x,y\in\hat\C\setminus(F_1\cup F_2)$. If, for $i=1,2$, the points $x$ and $y$ lie in the same component of $\hat\C\setminus F_i$, then they lie in the same component of $\hat\C\setminus(F_1\cup F_2)$.
+\end{lemma}
+
+We also use the theorem of Torhorst \cite{Tor}, see \cite[Chapter~VI]{Why}: \emph{the boundary of every component of the complement in $\hat\C$ of a locally connected continuum is locally connected.}
+
+\begin{proposition}\label{prop:S}
+Let $K$ be a convex body and let $C\subset K$ be the union of finitely many arcs and simple closed curves. Let $U$ be a component of $\inter K\setminus C$ and $X=\cl U$.
+\begin{itemize}
+\item[(a)] $X$ is a piece, and every point of $\bd X$ is accessible from $U$, hence from $\inter X$.
+\item[(b)] If the arcs and curves of $C$ are rectifiable, then $\bd X$ has area zero.
+\item[(c)] If $\inter K\setminus C$ has finitely many components $U_1,\dots,U_k$, then their closures have pairwise disjoint interiors and union $K$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+Put $M=\bd K\cup C$, a compact set.
+
+\emph{Step 1.} The open set $\hat\C\setminus M$ is the union of the disjoint open sets $\inter K\setminus C$ and $\hat\C\setminus K$, so $U$ is a component of $\hat\C\setminus M$. Hence $\bd U\subset M$: a point of $\bd U$ outside $M$ would lie in a component of $\hat\C\setminus M$, which is open and meets $U$, hence equals $U$, while $\bd U\cap U=\emptyset$.
+
+\emph{Step 2: $X$ is a piece.} $X$ is compact, and $U\subset\inter X\subset X=\cl U$, so $\inter X$ is connected and nonempty, and $\cl(\inter X)=X$. Also $\bd X\subset X\setminus U=\bd U\subset M$.
+
+\emph{Step 3: (b) and (c).} If the arcs and curves of $C$ are rectifiable, $M$ is a finite union of rectifiable curves ($\bd K$ is a convex curve, hence rectifiable), so it has area zero by Lemma~\ref{lem:area}(a), and so has $\bd X\subset M$. For (c), an arc or simple closed curve contains no open disc: such a disc would be an open connected subset with more than one point, hence an open interval of the arc or of the curve, and removing one point disconnects an open interval but not a disc. So $M$ is a finite union of closed sets with empty interior and has empty interior. Hence $\inter K\setminus C$ is dense in $\inter K$, and $K=\cl(\inter K)=\bigcup_i\cl U_i$. If $p\in\inter(\cl U_i)\cap\inter(\cl U_j)$ with $i\ne j$, an open disc $N$ around $p$ lies in $\cl U_i\cap\cl U_j$; $N$ meets $U_i$, and a point of $N\cap U_i$ lies in the open set $U_i$ and in $\cl U_j$, so $U_i$ meets $U_j$, which is false.
+
+\emph{Step 4: localization.} The set $M$ is the union of finitely many connected compact sets, namely $\bd K$ and the arcs and curves of $C$, so it has finitely many components $M_1,\dots,M_q$, each a finite union of some of these sets; each $M_j$ is a locally connected continuum by Lemma~\ref{lem:lc}. Let $b\in\bd U$, let $M_j$ be the component of $M$ containing $b$, and let $\rho>0$ be smaller than the distance from $b$ to the compact set $M\setminus M_j$ (any $\rho>0$ if $M=M_j$). Let $G_j$ be the component of $\hat\C\setminus M_j$ containing the connected set $U$. We claim that
+\[U\cap B(b,\rho)=G_j\cap B(b,\rho).\]
+The inclusion $\subset$ is clear. Let $z\in G_j\cap B(b,\rho)$, and take $u\in U\cap B(b,\rho)$, which exists since $b\in\cl U$. The points $z,u$ lie in the same component $G_j$ of $\hat\C\setminus M_j$, and they lie in the same component of $\hat\C\setminus(M\setminus M_j)$, since the segment from $z$ to $u$ lies in $B(b,\rho)$. By Lemma~\ref{lem:Jan} with $F_1=M_j$ and $F_2=M\setminus M_j$, they lie in the same component of $\hat\C\setminus M$, which is $U$. So $z\in U$.
+
+\emph{Step 5: accessibility.} Let $b\in\bd X$. Then $b\in\cl U$ and $b\notin\inter X\supset U$, so $b\in\bd U$; let $M_j$, $\rho$, $G_j$ be as in Step~4. The complement $F=\hat\C\setminus G_j$ is connected: it is the union of $M_j$ and the other components $W$ of $\hat\C\setminus M_j$, and for each such $W$ we have $\emptyset\ne\bd W\subset M_j$, so $W\cup M_j=\cl W\cup M_j$ is connected. The set $F$ has an interior point: since $b\notin\inter X$, there is a point $w\in B(b,\rho)\setminus X$ and a disc $B(w,\delta)\subset B(b,\rho)$ missing $U$; by Step~4 this disc misses $G_j$, so it lies in $F$. By the theorem of Torhorst, $\bd G_j$ is locally connected. Finally $b\in M_j$ and $b\in\cl U\subset\cl G_j$, so $b\in\bd G_j$. Lemma~\ref{lem:acc}, applied to $G=G_j$ and $O=B(b,\rho)$, gives an arc $\alpha$ with $\alpha(1)=b$ and $\alpha([0,1))\subset G_j\cap B(b,\rho)=U\cap B(b,\rho)$.
+\end{proof}
+
+\begin{corollary}\label{cor:S}
+Every piece whose boundary is the union of finitely many arcs and simple closed curves satisfies \textup{(A)}.
+\end{corollary}
+
+\begin{proof}
+Let $P$ be such a piece, $C=\bd P$, and let $K$ be a closed disc with $P\subset\inter K$. The set $\inter P$ is connected, open, disjoint from $C$, and closed in $\R^2\setminus C$, since $\cl(\inter P)\setminus C=P\setminus\bd P=\inter P$. So $\inter P$ is a component of $\R^2\setminus C$ and of $\inter K\setminus C$, and $P=\cl(\inter P)$. Proposition~\ref{prop:S}(a) applies.
+\end{proof}
+
+\begin{corollary}\label{cor:cut}
+Let $n\ge5$, let $H$ be a regular $n$-gon and $t=(n-2)\pi/n$. Let $C\subset H$ be the union of finitely many arcs and simple closed curves such that $\inter H\setminus C$ has finitely many components $U_1,\dots,U_k$, and suppose that there are isometries $g_1,\dots,g_k$ such that the sets $g_i(\cl U_i)$ have pairwise disjoint interiors and their union is a rectangle. Then $k\ge3$. If every $\cl U_i$ has only finitely many full corners of angle $t$, then $k\ge\max\{3,\lceil(n+6)/6\rceil\}$, and if, in addition, the arcs and curves of $C$ are rectifiable, then $k\ge\max\{3,\lceil(n+8)/6\rceil\}$.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:S}, the sets $\cl U_i$ with the isometries $g_i$ form a $k$-piece dissection of $H$ into the rectangle, the pieces satisfy (A), and their boundaries have area zero if the arcs and curves of $C$ are rectifiable. Now $k\ge3$ follows from Corollary~\ref{cor:B} and $k\ne1$, and the other bounds follow from Theorem~\ref{thm:poly}.
+\end{proof}
+
+So our results cover the reading of the convention of \cite{ST,OEIS} in which the pieces are the closures of the components of the complement of the cuts, namely: the cuts run along finitely many arcs and simple closed curves whose complement in the interior of the polygon has finitely many components, and the pieces are the closures of these components. In this reading at least three pieces are needed for $n\ge5$, exactly three for $n=6$, and the first bound of Theorem~\ref{thm:poly} holds whenever each piece has only finitely many full corners of angle $t$. They do not cover the reading in which several components may be moved together as one piece (Remark~\ref{rem:open}).
+
+\section{Remarks}
+
+\begin{remark}[Triangle and square]
+The argument must fail for $n=3,4$, since $r(3)=2$ and $r(4)=1$; for the argument of \cite{KLP} this is discussed in \cite[Remark~16]{KLP}. For the square ($t=\pi/2$), the rectangle has full corners of angle $t$, so (T) fails, and Lemma~\ref{lem:C} does not apply. For the equilateral triangle ($t=\pi/3$), $t\notin(\pi/2,\pi)$, and the bound in Lemma~\ref{lem:P}(d) that at most one chain ends at a point of $\bd K'$ uses $t>\pi/2$. In addition, for $n\le4$, the count in the proof of Theorem~\ref{thm:B}, which gives $N\le4$, yields no contradiction.
+\end{remark}
+
+\begin{remark}[What remains open]\label{rem:open}
+(1) For the classes of pieces in Corollary~\ref{cor} and \cite[Corollary~2]{KLP}, the least number of pieces is unknown for $n\ge5$, $n\ne6$; for example, for $n=5$ it is $3$ or $4$, the upper bound coming from the dissection listed in \cite{OEIS}.
+(2) Condition (F) is used only to make the chains finite. For two pieces the chains are orbits of a single isometry and are finite by Lemma~\ref{lem:iso}. For $k\ge3$ consecutive steps of a chain may use different isometries $g_j^{-1}\circ g_i$, and we do not know whether a chain can be infinite when the pieces have infinitely many full corners of angle in $T$.
+(3) Pieces whose interior is disconnected, such as two regions joined at a single point, are not covered. If the interiors of the pieces have $c$ components in total, Lemmas~\ref{lem:C} and \ref{lem:P} and their proofs hold at the level of pieces, and applying Lemma~\ref{lem:W} to the $c$ components gives Theorem~\ref{thm:A} with $k$ replaced by $c$ in the bounds (in the second part only under the area hypothesis). This gives no bound in terms of $k$, and Lemma~\ref{lem:W} itself fails for disconnected open sets: in a large disc, the three colour classes of a properly $3$-coloured tiling by regular hexagons have arbitrarily many common accessible boundary points. For two pieces with polygonal boundaries, the disconnected case is claimed in \cite{Kish}.
+(4) Pieces without condition (A) are not covered by Theorem~\ref{thm:A}, and for two pieces Theorem~\ref{thm:B} needs accessibility at the points of $V$ that lie in both pieces. This accessibility can fail for pieces with connected interiors: if a cut contains the closure of the curve $x=\sin(\pi/y)$, $0<y\le y_0$, placed above an edge $[-1,1]\times\{0\}$ of a regular polygon, then both pieces contain the whole edge, and $(-1,0)$ is not accessible from the piece on the right, since an arc in the interior of that piece ending at $(-1,0)$ would have to reach $x>1$ between any two of its approaches. For a square target, the records \cite{DE26} (for $n=5$ and measurable pieces) and \cite{OMA26} (for $n\ge5$ and arbitrary sets) claim the two-piece statement without the restrictions in (3) and (4); for other targets these cases remain open, apart from the polygonal case of (3) claimed in \cite{Kish}.
+(5) For $k=2$ the bound $N\le 6k-8$ of Theorem~\ref{thm:A} is attained (Example~\ref{ex:sharp}); we do not know whether it is attained for any $k\ge3$.
+\end{remark}
+
+\appendix
+\section{Proofs of topological lemmas}\label{app}
+
+The proof of Lemma~\ref{lem:acc} uses the following theorem from complex analysis.
+
+\begin{theorem}[{Carath\'eodory--Torhorst \cite{Car,Tor}, see also \cite[Section~2.1, Continuity Theorem]{Pom}}]\label{thm:CT}
+A conformal map of the unit disc $\D$ onto a bounded simply connected domain of $\C$ extends continuously to $\cl\D$ if and only if the boundary of the domain is locally connected.
+\end{theorem}
+
+We need Theorem~\ref{thm:CT} in the following form.
+
+\begin{corollary}\label{cor:CT}
+Let $G$ be a simply connected domain of the Riemann sphere $\hat\C$ whose complement has an interior point, and let $\varphi:\D\to G$ be a conformal map. Then $\varphi$ extends continuously to $\cl\D$ if and only if $\bd G$ is locally connected.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:CT} to $\mu\circ\varphi$, where $\mu(z)=1/(z-z_0)$ for an interior point $z_0\in\C$ of the complement of $G$: $\mu$ is a M\"obius map, so $\mu\circ\varphi$ maps $\D$ conformally onto the simply connected domain $\mu(G)$, which is bounded since a disc about $z_0$ misses $G$; as $\mu$ is a homeomorphism of $\hat\C$, $\bd\mu(G)=\mu(\bd G)$ is locally connected if and only if $\bd G$ is, and $\mu\circ\varphi$ extends continuously to $\cl\D$ if and only if $\varphi$ does. This is the argument of \cite[Section~3]{KLP}, where $G$ contains $\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:acc}]
+The complement of $G$ is connected and has more than one point, so $G$ is simply connected and there is a conformal map $\varphi:\D\to G$. By Corollary~\ref{cor:CT}, $\varphi$ extends continuously to $\cl\D$. Write $b=\lim\varphi(z_m)$ with $z_m\in\D$; a subsequence of $(z_m)$ converges to some $\zeta\in\cl\D$, and $\zeta\notin\D$ since $b\notin G$, so $\varphi(\zeta)=b$ with $\zeta\in\T$. By continuity of $\varphi$ at $\zeta$ there is $r_0\in(0,1)$ with $\varphi(r\zeta)\in O\cap\C$ for $r_0\le r\le1$. The map $\alpha(s)=\varphi((r_0+s(1-r_0))\zeta)$, $s\in[0,1]$, is continuous and injective, since $\varphi$ is injective on $\D$ and $\alpha(1)=b\notin G=\varphi(\D)$; so it is an arc, with $\alpha([0,1))\subset G\cap O$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:Jan}]
+Applying a M\"obius map that sends $y$ to $\infty$, we may assume $y=\infty$, so $x\in\C$ and $F_1,F_2\subset\C$ are compact. For a compact set $F\subset\C$ and $x\in\C\setminus F$, let $\Omega_F$ be the component of $\hat\C\setminus F$ containing $\infty$. We show: \emph{$x\in\Omega_F$ if and only if there is a continuous $L:F\to\C$ with $e^{L(z)}=z-x$ for $z\in F$.} Given this, let $L_1,L_2$ be such functions on $F_1,F_2$; as $F_1,F_2$ are disjoint and closed, together they define such a function on $F_1\cup F_2$, so $x\in\Omega_{F_1\cup F_2}$, which is the claim. Fix $\rho>\max\{|x|,\max_{z\in F}|z|\}$; the connected set $\{|z|>\rho\}\cup\{\infty\}$ misses $F$, so it lies in $\Omega_F$.
+
+\emph{If $x\in\Omega_F$.} A path in $\Omega_F$ from $x$ to $\infty$ meets the circle $|z|=2\rho$ at a first point; following the path up to this point and then the circle, we obtain a path $p:[0,1]\to\C\setminus F$ from $x$ to $p(1)=2\rho$. The function $\psi(s,z)=z-p(s)$ is continuous and nonzero on the compact set $[0,1]\times F$; let $\eta>0$ be a lower bound for $|\psi|$ and $\delta>0$ such that $|\psi(s,z)-\psi(s',z)|<\eta$ whenever $|s-s'|<\delta$. For $s=1$, $\operatorname{Re}\psi(1,z)<0$ on $F$, so $z\mapsto i\pi+\operatorname{Log}(-\psi(1,z))$ is a continuous logarithm of $\psi(1,\cdot)$, where $\operatorname{Log}$ is the principal branch. If $L_{s'}$ is a continuous logarithm of $\psi(s',\cdot)$ on $F$ and $|s-s'|<\delta$, then $|\psi(s,z)/\psi(s',z)-1|<1$, so $\psi(s,\cdot)/\psi(s',\cdot)$ takes values in the right half-plane, and $L_{s'}+\operatorname{Log}(\psi(s,\cdot)/\psi(s',\cdot))$ is a continuous logarithm of $\psi(s,\cdot)$. In finitely many steps from $s=1$ to $s=0$ we obtain a continuous logarithm of $z-x$ on $F$.
+
+\emph{If $x\notin\Omega_F$.} Let $W$ be the component of $\hat\C\setminus F$ containing $x$. Then $W\subset\{|z|\le\rho\}$, and $\bd W\subset F$. Suppose $L$ is a continuous logarithm of $z-x$ on $F$, and extend it, by the Tietze extension theorem applied to its real and imaginary parts, to a continuous $\tilde L:\C\to\C$. Define $r:\C\to\C\setminus\{x\}$ by $r(z)=x+e^{\tilde L(z)}$ for $z\in\cl W$ and $r(z)=z$ for $z\notin W$. On $\cl W\cap(\C\setminus W)=\bd W\subset F$ both formulas give $z$, so $r$ is continuous, and $r(z)\ne x$ everywhere. Choose $R$ with $\cl W\subset B(x,R)$, and let $\pi(w)=x+R(w-x)/|w-x|$ for $w\ne x$. Then $\pi\circ r$ maps the closed disc $\cl B(x,R)$ continuously onto its boundary circle and is the identity on this circle, contradicting Brouwer's theorem that there is no such retraction.
+\end{proof}
+
+\section*{Funding}
+Bal\'azs Pej\'o was supported by the J\'anos Bolyai Research Scholarship of the Hungarian Academy of Sciences (BO/00148/26).
+
+\section*{Declaration of competing interest}
+The author declares no competing interests.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+Bal\'azs Pej\'o, working with Claude, found the results of this paper.
+
+\begin{thebibliography}{99}
+
+\bibitem{Car}
+C.~Carath\'eodory, \emph{\"Uber die Begrenzung einfach zusammenh\"angender Gebiete}, Math.\ Ann.\ 73 (1913) 323--370, \href{https://doi.org/10.1007/BF01456699}{doi:10.1007/BF01456699}.
+
+\bibitem{DE26}
+DannyExperiments, \emph{Three pieces are necessary in Dudeney's Joiner's Problem}, Zenodo preprint, version 1.0.0, 2026, \url{https://doi.org/10.5281/zenodo.24831125}.
+
+\bibitem{Ka26}
+kanicoro0, \emph{A four-piece lower bound for dissections between noncongruent regular polygons}, version 1.1.0, GitHub repository, 2026, \url{https://github.com/kanicoro0/regular-polygon-dissection}.
+
+\bibitem{Kish}
+Kish, \emph{No two-piece dissection of a regular hexagon into a rectangle, and the same for every regular $n$-gon with $n\ge5$}, Hexagon preprint hexagon:2611.01467v1, 2026, \url{https://hexagonmath.org/2611.01467v1}.
+
+\bibitem{KLP}
+G.~Kiss, Z.~L\'angi and B.~Pej\'o, \emph{Regular polygons with at least five sides cannot be cut into two pieces that form a rectangle}, arXiv:2612.28841 [math.MG], 2026.
+
+\bibitem{KKU}
+E.~Kranakis, D.~Krizanc, J.~Urrutia, \emph{Efficient regular polygon dissections}, Geom.\ Dedicata 80 (2000) 247--262, \href{https://doi.org/10.1023/A:1005292125553}{doi:10.1023/A:1005292125553}; also in: J.~Akiyama, M.~Kano, M.~Urabe (eds.), Discrete and Computational Geometry (Tokyo, 1998), Lecture Notes in Computer Science 1763, Springer, 2000, pp.~172--187, \href{https://doi.org/10.1007/978-3-540-46515-7_14}{doi:10.1007/978-3-540-46515-7\_14}.
+
+\bibitem{OEIS}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, sequence A362939, \url{https://oeis.org/A362939}, accessed 29 November 2026.
+
+\bibitem{OMA26}
+open-math-agents, \emph{oeis-a110312.R1}, Lean file \texttt{reductions/oeis-a110312.R1.lean}, GitHub pull request 273386, 2026, \url{https://github.com/lefttosolve2/open-math-agents/pull/273386}.
+
+\bibitem{Pom}
+Ch.~Pommerenke, \emph{Boundary Behaviour of Conformal Maps}, Grundlehren der mathematischen Wissenschaften 299, Springer, Berlin, 1992, \href{https://doi.org/10.1007/978-3-662-02770-7}{doi:10.1007/978-3-662-02770-7}.
+
+\bibitem{ST}
+N.~J.~A.~Sloane, G.~A.~Theobald, \emph{On dissecting polygons into rectangles}, arXiv:2309.14866 [math.CO], 2023.
+
+\bibitem{Tor}
+M.~Torhorst, \emph{\"Uber den Rand der einfach zusammenh\"angenden ebenen Gebiete}, Math.\ Z.\ 9 (1921) 44--65, \href{https://doi.org/10.1007/BF01378335}{doi:10.1007/BF01378335}.
+
+\bibitem{Why}
+G.~T.~Whyburn, \emph{Analytic Topology}, American Mathematical Society Colloquium Publications 28, American Mathematical Society, New York, 1942, \href{https://doi.org/10.1090/coll/028}{doi:10.1090/coll/028}.
+
+\end{thebibliography}
+
+\end{document}

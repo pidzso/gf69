@@ -1,0 +1,5 @@
+- Regular n-gon, n>=5, to rectangle: >= (n+8)/6 Jordan pieces, finitely many corners
+- Cuts may be curved; pieces need arc-accessible boundaries and finitely many corners
+- Two pieces never suffice for n >= 5 if shared vertices are accessible from both
+- With four obtuse corners two such pieces can form a rectangle; with five, never
+- Corner chains are counted with a planar graph lemma on accessible boundary points

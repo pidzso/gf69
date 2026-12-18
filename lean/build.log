@@ -1,0 +1,71 @@
+Build log. Project: Lean 4.36.0 (leanprover/lean4:v4.36.0), Mathlib rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Each file was checked from the project folder with: lake env lean R\gf69-followup\<file> (Windows 11, run on 2026-12-14).
+
+== Dissection.lean
+SHA-256: 00f4e6ad4c24e1736136f419954b0942b402676c9900cb8ab8cb11a5d0ad4246
+command: lake env lean R\gf69-followup\Dissection.lean
+exit status: 0
+wall time: 217.1s
+peak working set of lean.exe: 3360 MB
+compiler output (complete):
+'Dissection.IsPiece.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dissection.isKDissection_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dissection.lemma_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dissection.lemma_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dissection.lemma_7_curves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dissection.volume_image_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dissection.lemma_13b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dissection.sector_pointed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dissection.lemma_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dissection.sector_subset_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dissection.obtuse_sector_not_subset_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dissection.reflexSector_not_subset_halfPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dissection.reflexSector_interiors_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dissection.lemma_19_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dissection.lemma_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dissection.Example23.example_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dissection.Example23.volume_K_eq_volume_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dissection.Example23.example_23_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Counting.lean
+SHA-256: c07e31ec0dc2e33192f1a9cd405b312d012673ba04c8707148f24062e78c18c6
+command: lake env lean R\gf69-followup\Counting.lean
+exit status: 0
+wall time: 38.4s
+peak working set of lean.exe: 3191 MB
+compiler output (complete):
+'Counting.lemma_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counting.three_domains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counting.edge_bound_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counting.edge_bound_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counting.chain_shift' depends on axioms: [propext, Quot.sound]
+'Counting.lemma_16b' depends on axioms: [propext, Quot.sound]
+'Counting.lemma_16c' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+== Arithmetic.lean
+SHA-256: c65c55489079e45ab0665bd5891d20114481c8ed84963ae163492cd96770f292
+command: lake env lean R\gf69-followup\Arithmetic.lean
+exit status: 0
+wall time: 46.5s
+peak working set of lean.exe: 3194 MB
+compiler output (complete):
+'Arithmetic.angle_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.three_angles_eq_360_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.star_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.card_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.card_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Hyp18.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Hyp18.target_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Hyp18.E2_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Hyp18.bound_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.Hyp18.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.theorem_18_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.theorem_18_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.theorem_21_count' depends on axioms: [propext, Quot.sound]
+'Arithmetic.ceil_div_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.theorem_1_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.theorem_1_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.table_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.table_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.hexagon_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arithmetic.example_23_numbers' does not depend on any axioms
