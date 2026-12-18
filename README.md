@@ -1,6 +1,6 @@
 # Supplementary material for "A linear lower bound for dissections of regular polygons into rectangles with curved cuts"
 
-This repository contains the paper and its supplementary Lean 4 files. The paper has no computer-assisted statements; the Lean files check parts of its proofs.
+This repository contains the paper (on Hexagon as [hexagon:2612.03825](https://hexagonmath.org/2612.03825)) and its supplementary Lean 4 files. The paper has no computer-assisted statements; the Lean files check parts of its proofs.
 
 The paper builds on "Regular polygons with at least five sides cannot be cut into two pieces that form a rectangle" (Kiss, Langi, Pejo), arXiv:2612.28841 (https://arxiv.org/abs/2612.28841). It cites Definition 4 and Lemmas 6, 7, 17, 19 and 20 from that paper, where they are Definition 3 and Lemmas 5, 6, 12, 7 and 9.
 
